@@ -8,5 +8,5 @@ async function openGift(){
  const html=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},k,bytes.slice(12));
  document.open();document.write(new TextDecoder().decode(html));document.close();
 }
-openGift().catch(()=>document.getElementById('note').textContent='카톡으로 받은 링크를 # 뒤까지 모두 복사해 열어주세요.');
+window.addEventListener("load",()=>setTimeout(()=>openGift().catch(()=>document.getElementById('note').textContent='카톡으로 받은 링크를 # 뒤까지 모두 복사해 열어주세요.'),0),{once:true});
 </script></body></html>
